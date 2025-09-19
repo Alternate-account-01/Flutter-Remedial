@@ -25,10 +25,10 @@ class AuthController extends GetxController {
     }
 
     if (username == _dummyUsername && password == _dummyPassword) {
-      // success → go to dashboard
+
       Get.offAllNamed(AppRoutes.dashboard);
     } else {
-      // error
+
       Get.snackbar(
         'Login Failed',
         'Invalid username or password',

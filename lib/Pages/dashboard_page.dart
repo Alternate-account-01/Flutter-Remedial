@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/todo_controller.dart';
+import 'home_page.dart';
+import 'profile_page.dart';
 
 class DashboardPage extends StatelessWidget {
   DashboardPage({super.key});
 
-
-  
-
   final menuController = Get.put(TodoController());
 
-  final List<Widget> pages = const [
-    Center(child: Text("Home Page", style: TextStyle(fontSize: 22))),
-    Center(child: Text("Profile Page", style: TextStyle(fontSize: 22))),
+  final List<Widget> pages = [
+    HomePage(),    
+    ProfilePage(), 
   ];
 
-  final List<String> titles = const ["Home", "Profile"];
-  
+  final List<String> titles = const ["Taskbar", "Profile"];
+
   @override
   Widget build(BuildContext context) {
     return Obx(
@@ -25,10 +24,13 @@ class DashboardPage extends StatelessWidget {
         appBar: AppBar(
           title: Text(
             titles[menuController.selectedIndex.value],
-            style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
           ),
           centerTitle: true,
-          backgroundColor: Color(0xFF6F02AD),
+          backgroundColor: const Color(0xFF6F02AD),
         ),
         body: pages[menuController.selectedIndex.value],
         bottomNavigationBar: Container(
@@ -38,7 +40,7 @@ class DashboardPage extends StatelessWidget {
               topLeft: Radius.circular(16),
               topRight: Radius.circular(16),
             ),
-            boxShadow: [
+            boxShadow: const [
               BoxShadow(
                 color: Colors.black12,
                 blurRadius: 6,

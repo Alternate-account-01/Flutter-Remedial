@@ -1,20 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../controllers/home_controller.dart';
+import '../widgets/todo_card.dart';
+import 'add_todo_page.dart';
 
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  HomePage({super.key});
+
+  final homeController = Get.put(HomeController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Home Page'),
-      ),
-      body: const Center(
-        child: Text(
-          'Welcome to the Home Page!',
-          style: TextStyle(fontSize: 24),
-        ),
+      
+      body: Obx(() {
+        if (homeController.todos.isEmpty) {
+          return Center(
+            child: Opacity(
+              opacity: 0.5,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Icon(Icons.inbox, size: 80, color: Colors.grey),
+                  SizedBox(height: 10),
+                  Text("No tasks yet!", style: TextStyle(fontSize: 18)),
+                ],
+              ),
+            ),
+          );
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.all(12),
+          itemCount: homeController.todos.length,
+          itemBuilder: (context, index) {
+            final todo = homeController.todos[index];
+            return TodoCard(todo: todo, index: index);
+          },
+        );
+      }),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Get.to(() => AddTodoPage());
+        },
+        backgroundColor: const Color.fromARGB(255, 165, 11, 139),
+        child: const Icon(Icons.add),
       ),
     );
   }
