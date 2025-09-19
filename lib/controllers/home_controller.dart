@@ -56,7 +56,7 @@ class HomeController extends GetxController {
       bgColor: Colors.green,
     );
 
-    
+    //fix later
     Get.back();
   }
 
