@@ -4,4 +4,7 @@ class AppRoutes {
   static const home = '/home';
   static const addTodo = '/add-todo';
   static const profile = '/profile';
+  static const history = '/history';
+
+
 }

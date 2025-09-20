@@ -18,9 +18,26 @@ class HomeController extends GetxController {
     ),
   ].obs;
 
+  List<Todo> get activeTodos => todos.where((t) => !t.isDone).toList();
+
+  List<Todo> get completedTodos => todos.where((t) => t.isDone).toList();
+
   void checkmarkdone(int index, bool? value) {
     todos[index].isDone = value ?? false;
     todos.refresh();
+    if (value == true) {
+      CustomSnackbar.show(
+        "Completed",
+        "You completed a task, very nice",
+        bgColor: Colors.green,
+      );
+    } else {
+      CustomSnackbar.show(
+        "Undone",
+        "you un-did it",
+        bgColor: Colors.orange,
+      );
+    }
   }
 
   final txtTitle = TextEditingController();

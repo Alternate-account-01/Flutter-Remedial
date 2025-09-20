@@ -5,7 +5,6 @@ import '../controllers/home_controller.dart';
 import '../widgets/todo_card.dart';
 import 'add_todo_page.dart';
 
-
 class HomePage extends StatelessWidget {
   HomePage({super.key});
 
@@ -14,7 +13,6 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       body: Obx(() {
         if (homeController.todos.isEmpty) {
           return Center(
@@ -25,7 +23,10 @@ class HomePage extends StatelessWidget {
                 children: const [
                   Icon(Icons.inbox, size: 80, color: Colors.grey),
                   SizedBox(height: 10),
-                  Text("nothing here, go add some", style: TextStyle(fontSize: 18)),
+                  Text(
+                    "nothing here, go add some",
+                    style: TextStyle(fontSize: 18),
+                  ),
                 ],
               ),
             ),
@@ -34,9 +35,9 @@ class HomePage extends StatelessWidget {
 
         return ListView.builder(
           padding: const EdgeInsets.all(12),
-          itemCount: homeController.todos.length,
+          itemCount: homeController.activeTodos.length,
           itemBuilder: (context, index) {
-            final todo = homeController.todos[index];
+            final todo = homeController.activeTodos[index];
             return TodoCard(todo: todo, index: index);
           },
         );
