@@ -17,7 +17,7 @@ class TodoCard extends StatelessWidget {
       child: ListTile(
         leading: Checkbox(
           value: todo.isDone,
-          onChanged: (value) => controller.toggleDone(index, value),
+          onChanged: (value) => controller.checkmarkdone(index, value),
         ),
         title: Text(
           todo.title,

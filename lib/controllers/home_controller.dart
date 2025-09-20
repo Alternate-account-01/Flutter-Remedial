@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:group_inshallah/routes/routes.dart';
 import '../models/todo_model.dart';
 import 'package:flutter/material.dart';
 import '../widgets/custom_snackbar.dart';
@@ -6,18 +7,18 @@ import '../widgets/custom_snackbar.dart';
 class HomeController extends GetxController {
   var todos = <Todo>[
     Todo(
-      title: "Learn Flutter",
-      description: "Finish state management section",
-      category: "Study",
+      title: "Eat breakfast",
+      description: "literally just eating breakfast",
+      category: "Personal",
     ),
     Todo(
-      title: "Read a book",
-      description: "30 minutes reading",
+      title: "Flutter remedial",
+      description: "suffering through flutter",
       category: "Personal",
     ),
   ].obs;
 
-  void toggleDone(int index, bool? value) {
+  void checkmarkdone(int index, bool? value) {
     todos[index].isDone = value ?? false;
     todos.refresh();
   }
@@ -33,39 +34,38 @@ class HomeController extends GetxController {
       CustomSnackbar.show(
         "Warning",
         "All fields must be filled",
-        bgColor: Colors.redAccent,
+        bgColor: Colors.red,
       );
       return;
     }
 
-    todos.add(Todo(
-      title: txtTitle.text,
-      description: txtDescription.text,
-      category: selectedCategory.value,
-    ));
+    todos.add(
+      Todo(
+        title: txtTitle.text,
+        description: txtDescription.text,
+        category: selectedCategory.value,
+      ),
+    );
 
-    
     txtTitle.clear();
     txtDescription.clear();
     selectedCategory.value = "";
 
-    
     CustomSnackbar.show(
       "Success",
       "Todo added successfully",
       bgColor: Colors.green,
     );
 
-    //fix later
-    Get.back();
+    Get.toNamed(AppRoutes.dashboard);
   }
 
   void deleteTodo(int index) {
     todos.removeAt(index);
     CustomSnackbar.show(
       "Deleted",
-      "Todo removed",
-      bgColor: Colors.orange,
+      "Bravo, you deleted a todo, congrats",
+      bgColor: Colors.red,
     );
   }
 }

@@ -26,7 +26,6 @@ class ProfilePage extends StatelessWidget {
                   backgroundImage: NetworkImage(
                     "https://cdn.discordapp.com/attachments/778499117277118470/1418453397585006735/rafan.png?ex=68ce2d2b&is=68ccdbab&hm=16f895cf3b81876210e4c0d8e81b53c0003df04c4bd876bf85297ff4d6dbb128&",
                   ),
-                  backgroundColor: Colors.white,
                 ),
               ),
               const SizedBox(height: 20),

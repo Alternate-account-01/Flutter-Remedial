@@ -8,7 +8,6 @@ import '../pages/login_page.dart';
 
 import 'package:get/get.dart';
 import '../bindings/auth_binding.dart';
-import '../bindings/todo_binding.dart';
 import '../bindings/home_binding.dart';
 import '../bindings/nav_binding.dart';
 

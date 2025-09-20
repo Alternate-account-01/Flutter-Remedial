@@ -6,6 +6,7 @@ class AddTodoPage extends StatelessWidget {
   AddTodoPage({super.key});
 
   final HomeController controller = Get.find<HomeController>();
+  
   final List<String> categories = ["Work", "Personal", "School"];
 
   @override
@@ -13,7 +14,7 @@ class AddTodoPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Add New Todo"),
-        backgroundColor: Colors.teal,
+        backgroundColor: const Color.fromARGB(255, 168, 49, 162),
         centerTitle: true,
       ),
       body: Padding(
@@ -43,9 +44,7 @@ class AddTodoPage extends StatelessWidget {
                       ? null
                       : controller.selectedCategory.value,
                   items: categories
-                      .map((cat) =>
-                          DropdownMenuItem(value: cat, child: Text(cat)))
-                      .toList(),
+                      .map((cat) =>DropdownMenuItem(value: cat, child: Text(cat))).toList(),
                   onChanged: (value) {
                     controller.selectedCategory.value = value ?? "";
                   },
@@ -62,7 +61,7 @@ class AddTodoPage extends StatelessWidget {
             ElevatedButton(
               onPressed: controller.addList,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.teal,
+                backgroundColor: const Color.fromARGB(255, 133, 17, 156),
                 minimumSize: const Size(double.infinity, 50),
               ),
               child: const Text(

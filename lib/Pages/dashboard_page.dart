@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controllers/todo_controller.dart';
+import '../controllers/nav_controller.dart';
 import 'home_page.dart';
 import 'profile_page.dart';
 
 class DashboardPage extends StatelessWidget {
   DashboardPage({super.key});
 
-  final menuController = Get.put(TodoController());
+  final menucontroller = Get.put(NavController());
 
-  final List<Widget> pages = [
-    HomePage(),    
-    ProfilePage(), 
-  ];
+  final List<Widget> pages = [HomePage(), ProfilePage()];
 
-  final List<String> titles = const ["Taskbar", "Profile"];
+  final List<String> titles = const ["List", "Profile"];
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +20,7 @@ class DashboardPage extends StatelessWidget {
         backgroundColor: Colors.grey[200],
         appBar: AppBar(
           title: Text(
-            titles[menuController.selectedIndex.value],
+            titles[menucontroller.selectedIndex.value],
             style: const TextStyle(
               fontWeight: FontWeight.bold,
               color: Colors.white,
@@ -32,7 +29,7 @@ class DashboardPage extends StatelessWidget {
           centerTitle: true,
           backgroundColor: const Color(0xFF6F02AD),
         ),
-        body: pages[menuController.selectedIndex.value],
+        body: pages[menucontroller.selectedIndex.value],
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
             color: Colors.white,
@@ -51,13 +48,16 @@ class DashboardPage extends StatelessWidget {
           child: BottomNavigationBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
-            currentIndex: menuController.selectedIndex.value,
-            onTap: menuController.changeTab,
+            currentIndex: menucontroller.selectedIndex.value,
+            onTap: menucontroller.changeTab,
             selectedItemColor: const Color.fromARGB(255, 111, 2, 173),
             unselectedItemColor: Colors.grey,
             items: const [
-              BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-              BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+              BottomNavigationBarItem(icon: Icon(Icons.home), label: "List"),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.person),
+                label: "Profile",
+              ),
             ],
           ),
         ),

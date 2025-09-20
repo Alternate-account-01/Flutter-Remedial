@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:group_inshallah/routes/routes.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/todo_card.dart';
 import 'add_todo_page.dart';
@@ -24,7 +25,7 @@ class HomePage extends StatelessWidget {
                 children: const [
                   Icon(Icons.inbox, size: 80, color: Colors.grey),
                   SizedBox(height: 10),
-                  Text("No tasks yet!", style: TextStyle(fontSize: 18)),
+                  Text("nothing here, go add some", style: TextStyle(fontSize: 18)),
                 ],
               ),
             ),
@@ -42,7 +43,7 @@ class HomePage extends StatelessWidget {
       }),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Get.to(() => AddTodoPage());
+          Get.toNamed(AppRoutes.addTodo);
         },
         backgroundColor: const Color.fromARGB(255, 165, 11, 139),
         child: const Icon(Icons.add),
