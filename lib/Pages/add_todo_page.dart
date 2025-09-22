@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/home_controller.dart';
+import '../widgets/custom_dropdown.dart';
 
 class AddTodoPage extends StatelessWidget {
   AddTodoPage({super.key});
@@ -39,21 +40,17 @@ class AddTodoPage extends StatelessWidget {
             const SizedBox(height: 12),
 
         
-            Obx(() => DropdownButtonFormField<String>(
+          Obx(() => CustomDropdown(
+                  label: "Category",
+                  items: categories,
                   value: controller.selectedCategory.value.isEmpty
                       ? null
                       : controller.selectedCategory.value,
-                  items: categories
-                      .map((cat) =>DropdownMenuItem(value: cat, child: Text(cat))).toList(),
                   onChanged: (value) {
                     controller.selectedCategory.value = value ?? "";
                   },
-                  decoration: const InputDecoration(
-                    labelText: "Category",
-                    border: OutlineInputBorder(),
-                  ),
                 )),
-            const SizedBox(height: 16),
+            const SizedBox(height: 32),
 
            
             

@@ -9,9 +9,10 @@ class LoginPage extends StatelessWidget {
 
   LoginPage({super.key});
 
+  final AuthController controller = Get.find<AuthController>();
+
   @override
   Widget build(BuildContext context) {
-    final AuthController authController = Get.find<AuthController>();
 
     return Scaffold(
       body: Padding(
@@ -31,13 +32,13 @@ class LoginPage extends StatelessWidget {
                 const SizedBox(height: 40),
 
                 CustomTextField(
-                  controller: authController.usernameController,
+                  controller: controller.usernameController,
                   label: 'Username',
                 ),
                 const SizedBox(height: 20),
 
                 CustomTextField(
-                  controller: authController.passwordController,
+                  controller: controller.passwordController,
                   label: 'Password',
                   obscure: true,
                 ),
@@ -45,7 +46,7 @@ class LoginPage extends StatelessWidget {
 
                 PrimaryButton(
                   text: 'Login',
-                  onPressed: authController.login,
+                  onPressed: controller.login,
                 ),
               ],
             ),

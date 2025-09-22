@@ -10,9 +10,9 @@ class DashboardPage extends StatelessWidget {
 
   final menucontroller = Get.put(NavController());
 
-  final List<Widget> pages = [HomePage(),HistoryPage(), ProfilePage()];
+  final List<Widget> pages = [HomePage(), HistoryPage(), ProfilePage()];
 
-  final List<String> titles = const ["List","History", "Profile"];
+  final List<String> titles = const ["List", "History", "Profile"];
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +55,8 @@ class DashboardPage extends StatelessWidget {
             unselectedItemColor: Colors.grey,
             items: const [
               BottomNavigationBarItem(icon: Icon(Icons.home), label: "List"),
-              BottomNavigationBarItem(icon: Icon(Icons.history),label: "History"),
-              BottomNavigationBarItem(icon: Icon(Icons.person),label: "Profile"),
-              
+              BottomNavigationBarItem(icon: Icon(Icons.history),label: "History",),
+              BottomNavigationBarItem(icon: Icon(Icons.person),label: "Profile",)
             ],
           ),
         ),
