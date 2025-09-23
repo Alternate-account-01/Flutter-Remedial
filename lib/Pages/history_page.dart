@@ -28,7 +28,7 @@ class HistoryPage extends StatelessWidget {
             ),
           );
         }
-
+      //  displays the completed todos
         return ListView.builder(
           padding: const EdgeInsets.all(12),
           itemCount: controller.completedTodos.length,

@@ -24,7 +24,7 @@ class ProfilePage extends StatelessWidget {
                 child: const CircleAvatar(
                   radius: 60,
                   backgroundImage: NetworkImage(
-                    "https://cdn.discordapp.com/attachments/778499117277118470/1418453397585006735/rafan.png?ex=68ce2d2b&is=68ccdbab&hm=16f895cf3b81876210e4c0d8e81b53c0003df04c4bd876bf85297ff4d6dbb128&",
+                    "https://media.discordapp.net/attachments/1417108311622549535/1417108534830563448/WhatsApp_Image_2025-08-30_at_11.22.05_0957ef8f.jpg?ex=68d32beb&is=68d1da6b&hm=7bdab9934a6b69967cfe944c909e57d6c7a042bf2854cef30e135a863a6ea63c&=&format=webp",
                   ),
                 ),
               ),

@@ -7,15 +7,18 @@ class AddTodoPage extends StatelessWidget {
   AddTodoPage({super.key});
 
   final HomeController controller = Get.find<HomeController>();
-  
+
   final List<String> categories = ["Work", "Personal", "School"];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Add New Todo"),
-        backgroundColor: const Color.fromARGB(255, 168, 49, 162),
+        title: const Text(
+          "Add New Todo",
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: const Color(0xFF6F02AD),
         centerTitle: true,
       ),
       body: Padding(
@@ -39,21 +42,19 @@ class AddTodoPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-        
-          Obx(() => CustomDropdown(
-                  label: "Category",
-                  items: categories,
-                  value: controller.selectedCategory.value.isEmpty
-                      ? null
-                      : controller.selectedCategory.value,
-                  onChanged: (value) {
-                    controller.selectedCategory.value = value ?? "";
-                  },
-                )),
+            Obx(
+              () => CustomDropdown(
+                label: "Category",
+                items: categories,
+                value: controller.selectedCategory.value.isEmpty
+                    ? null
+                    : controller.selectedCategory.value,
+                onChanged: (value) {
+                  controller.selectedCategory.value = value ?? "";
+                },
+              ),
+            ),
             const SizedBox(height: 32),
-
-           
-            
 
             ElevatedButton(
               onPressed: controller.addList,
@@ -63,7 +64,7 @@ class AddTodoPage extends StatelessWidget {
               ),
               child: const Text(
                 "Add Todo",
-                style: TextStyle(fontSize: 18),
+                style: TextStyle(fontSize: 18, color: Colors.white),
               ),
             ),
           ],

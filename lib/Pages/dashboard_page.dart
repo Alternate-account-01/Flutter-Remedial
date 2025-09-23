@@ -16,6 +16,7 @@ class DashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //title changes in different pages
     return Obx(
       () => Scaffold(
         backgroundColor: Colors.grey[200],
@@ -30,6 +31,8 @@ class DashboardPage extends StatelessWidget {
           centerTitle: true,
           backgroundColor: const Color(0xFF6F02AD),
         ),
+
+        //displays the pagess
         body: pages[menucontroller.selectedIndex.value],
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
@@ -46,6 +49,7 @@ class DashboardPage extends StatelessWidget {
               ),
             ],
           ),
+          //self explanatory
           child: BottomNavigationBar(
             backgroundColor: Colors.transparent,
             elevation: 0,

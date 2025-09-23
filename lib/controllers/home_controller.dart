@@ -5,40 +5,29 @@ import 'package:flutter/material.dart';
 import '../widgets/custom_snackbar.dart';
 
 class HomeController extends GetxController {
-  var todos = <Todo>[
-    Todo(
-      title: "Eat breakfast",
-      description: "literally just eating breakfast",
-      category: "Personal",
-    ),
-    Todo(
-      title: "Flutter remedial",
-      description: "suffering through flutter",
-      category: "Personal",
-    ),
-  ].obs;
+  var todos = <Todo>[].obs;
 
   List<Todo> get activeTodos => todos.where((t) => !t.isDone).toList();
 
   List<Todo> get completedTodos => todos.where((t) => t.isDone).toList();
 
-  void checkmarkdone(int index, bool? value) {
-    todos[index].isDone = value ?? false;
-    todos.refresh();
-    if (value == true) {
-      CustomSnackbar.show(
-        "Completed",
-        "You completed a task, very nice",
-        bgColor: Colors.green,
-      );
-    } else {
-      CustomSnackbar.show(
-        "Undone",
-        "you un-did it",
-        bgColor: Colors.orange,
-      );
-    }
+  void checkmarkdone(Todo todo, bool? value) {
+  final index = todos.indexOf(todo);
+  if (index == -1) return;
+  todos[index].isDone = value ?? false;
+  todos.refresh();
+
+  if (value == true) {
+    CustomSnackbar.show(
+      "Completed",
+      "You completed a task, very nice",
+      bgColor: Colors.green,
+    );
+  } else {
+    CustomSnackbar.show("Undone", "you un-did it", bgColor: Colors.orange);
   }
+}
+
 
   final txtTitle = TextEditingController();
   final txtDescription = TextEditingController();

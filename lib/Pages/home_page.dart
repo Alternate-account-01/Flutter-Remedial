@@ -4,7 +4,6 @@ import 'package:group_inshallah/routes/routes.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/todo_card.dart';
 
-
 class HomePage extends StatelessWidget {
   HomePage({super.key});
 
@@ -46,7 +45,8 @@ class HomePage extends StatelessWidget {
         onPressed: () {
           Get.toNamed(AppRoutes.addTodo);
         },
-        backgroundColor: const Color.fromARGB(255, 165, 11, 139),
+        backgroundColor: const Color.fromARGB(255, 255, 210, 248),
+
         child: const Icon(Icons.add),
       ),
     );
