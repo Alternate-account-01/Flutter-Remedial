@@ -17,19 +17,20 @@ class TodoCard extends StatelessWidget {
       child: ListTile(
         leading: Checkbox(
           value: todo.isDone,
-          onChanged: (value) => controller.checkmarkdone(todo, value),
+          onChanged: (value) => controller.toggleDone(todo, value),
         ),
         title: Text(
           todo.title,
           style: TextStyle(
-            decoration: todo.isDone ? TextDecoration.lineThrough : null,
+            decoration:
+                todo.isDone ? TextDecoration.lineThrough : TextDecoration.none,
             fontWeight: FontWeight.w500,
           ),
         ),
         subtitle: Text("${todo.description} • ${todo.category}"),
         trailing: IconButton(
           icon: const Icon(Icons.delete, color: Colors.red),
-          onPressed: () => controller.deleteTodo(index),
+          onPressed: () => controller.deleteTodoAt(index), 
         ),
       ),
     );
