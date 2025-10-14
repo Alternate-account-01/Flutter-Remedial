@@ -39,14 +39,13 @@ class AppPages {
       binding: HomeBinding(),
     ),
     GetPage(
-      name: AppRoutes.profile,
-      page: () => ProfilePage(),
-      binding: AuthBinding(),
-    ),
-    GetPage(
       name: AppRoutes.history,
       page: () => HistoryPage(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.profile,
+      page: () => ProfilePage(),
     ),
   ];
 }

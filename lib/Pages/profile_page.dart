@@ -61,10 +61,7 @@ class ProfilePage extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-
               const SizedBox(height: 30),
-
-
             ],
           ),
         ),
